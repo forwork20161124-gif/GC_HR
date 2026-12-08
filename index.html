@@ -393,7 +393,7 @@
       gap: 12px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .filter-pills {
@@ -417,6 +417,12 @@
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+    }
+
+    .pill-btn.site-pill.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
     }
 
     .search-input {
@@ -527,7 +533,7 @@
       <span class="eyebrow">人力結構盤點與接班風險報告（精準驗算版）</span>
       <h1 class="report-title">孟加拉雙廠區人力結構分析報告：庫米拉 ＋ 吉大港</h1>
       <p class="report-subtitle">
-        彙整「孟加拉-庫米拉（64 人）」與「孟加拉-吉大港（58 人）」共 122 位編制人員之籍貫、年齡與年資結構，對照雙廠區差異風險、重點關注名單，並提供高階主管決策與行動清單。
+        彙整「孟加拉-庫米拉（64 人）」與「孟加拉-吉大港（58 人）」共 122 位編制人員之籍貫、年齡與年資結構，對照雙廠區差異風險、重點關注名單，並提供依廠區切換的高階主管決策與行動清單。
       </p>
       <div class="meta-bar">
         <div class="meta-item"><strong>涵蓋據點：</strong>孟加拉-庫米拉（64 人）、孟加拉-吉大港（58 人）</div>
@@ -684,12 +690,20 @@
     <section class="card-section" id="roster">
       <div class="section-head">
         <h2 class="section-title">四、 重點關注名單與人員明細</h2>
-        <p class="section-desc">可依風險標籤篩選或搜尋姓名／廠區／籍貫（按鈕人數會隨上方廠區切換自動更新）</p>
+        <p class="section-desc">支援廠區快篩、風險標籤篩選與關鍵字搜尋（可隨時切回「全部重點名單」或指定廠區）</p>
+      </div>
+
+      <div class="roster-controls">
+        <div class="filter-pills" id="rosterSitePills">
+          <button class="pill-btn site-pill active" data-rsite="all">依上方頁籤</button>
+          <button class="pill-btn site-pill" data-rsite="孟加拉-庫米拉">只看庫米拉</button>
+          <button class="pill-btn site-pill" data-rsite="孟加拉-吉大港">只看吉大港</button>
+        </div>
+        <input type="search" class="search-input" id="rosterSearch" placeholder="搜尋姓名、廠區、籍貫或年齡..." aria-label="搜尋人員名單" />
       </div>
 
       <div class="roster-controls">
         <div class="filter-pills" id="rosterFilters"></div>
-        <input type="search" class="search-input" id="rosterSearch" placeholder="搜尋姓名、廠區、籍貫或年齡..." aria-label="搜尋人員名單" />
       </div>
 
       <div class="table-wrap">
@@ -715,74 +729,10 @@
     <!-- Section 5: Executive Actions -->
     <section class="card-section" id="exec-actions">
       <div class="section-head">
-        <h2 class="section-title">五、 看完報告後，高階主管要做些什麼？</h2>
-        <p class="section-desc">建議將人力盤點轉化為具體治理決策（勾選項目可追蹤推進進度）</p>
+        <h2 class="section-title" id="execTitle">五、 看完報告後，高階主管要做些什麼？</h2>
+        <p class="section-desc" id="execDesc">依目前檢視廠區自動帶入對應的高階主管決策與行動清單</p>
       </div>
-
-      <div class="exec-grid">
-        <div class="exec-card">
-          <div class="exec-card-header">
-            <h3>1. 短期（0～6 個月）：止血與高齡交接</h3>
-            <span class="badge badge-red">立即拍板</span>
-          </div>
-          <ul class="action-list">
-            <li class="action-item">
-              <input type="checkbox" id="act1" />
-              <label for="act1"><strong>核定 60 歲以上與 55～59 歲名單續任／退場時程</strong>：針對庫米拉 3 位 60+ 人員與雙廠區共 12 位 55～59 歲人員，逐一確認未來 1～3 年留任或退休計畫，避免無預警退場。</label>
-            </li>
-            <li class="action-item">
-              <input type="checkbox" id="act2" />
-              <label for="act2"><strong>強制指定 14+ 年超資深人員「代理人與 SOP 交接」</strong>：雙廠區共 21 位年資逾 14 年人員掌握核心現場經驗，要求限期完成關鍵流程文件化與第二人備援。</label>
-            </li>
-            <li class="action-item">
-              <input type="checkbox" id="act3" />
-              <label for="act3"><strong>盤點庫米拉近兩年 41+ 歲新進人員適任度</strong>：檢視 11 位 41～52 歲陸籍新進人員的試用／上手狀況與留任風險，確認是否真正補到現場缺口。</label>
-            </li>
-          </ul>
-        </div>
-
-        <div class="exec-card">
-          <div class="exec-card-header">
-            <h3>2. 中期（6～18 個月）：重建接班梯隊</h3>
-            <span class="badge badge-amber">組織培育</span>
-          </div>
-          <ul class="action-list">
-            <li class="action-item">
-              <input type="checkbox" id="act4" />
-              <label for="act4"><strong>在吉大港導入「30～40 歲儲備幹部／輪調歷練」</strong>：打破吉大港 10+ 年年資佔比逾半（53.45%）、近四年僅補 5 人的固化狀態，安排中生代或跨廠區人才進入現場跟崗接班。</label>
-            </li>
-            <li class="action-item">
-              <input type="checkbox" id="act5" />
-              <label for="act5"><strong>修正外派招募畫像，設定「40 歲以下招募比重」</strong>：檢討目前外派招募管道與面試標準，避免用人主管只挑 45 歲以上「即戰力」而忽略可培養的年輕人才。</label>
-            </li>
-            <li class="action-item">
-              <input type="checkbox" id="act6" />
-              <label for="act6"><strong>檢視外派薪資福利與休假制度對年輕世代吸引力</strong>：針對 21～30 歲僅 2 人的現況，評估外派津貼、返鄉假天數、職涯發展路徑與駐廠生活支持措施。</label>
-            </li>
-          </ul>
-        </div>
-
-        <div class="exec-card">
-          <div class="exec-card-header">
-            <h3>3. 長期（18 個月以上）：降低單一依賴</h3>
-            <span class="badge badge-slate">策略轉型</span>
-          </div>
-          <ul class="action-list">
-            <li class="action-item">
-              <input type="checkbox" id="act7" />
-              <label for="act7"><strong>建立孟加拉本土幹部（Local Staff）接替機制</strong>：目前陸籍佔 86.07%、台籍佔 13.93%，需制定本土基層／中階主管培育計畫，降低跨國派駐成本與簽證／流動風險。</label>
-            </li>
-            <li class="action-item">
-              <input type="checkbox" id="act8" />
-              <label for="act8"><strong>導入中高齡健康管理與職務再設計</strong>：雙廠區 51 歲以上佔 36.89%（45 人），結合定期健康追蹤、輪班／工時調整與現場省力輔具，延長資深戰力健康在職年限。</label>
-            </li>
-            <li class="action-item">
-              <input type="checkbox" id="act9" />
-              <label for="act9"><strong>建立跨廠區人力儀表板與年度退休缺口預警</strong>：統一底表年齡／年資區間分組規則，納入部門／職等與近一年入離職率，每季追蹤人力缺口與接班覆蓋率。</label>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <div class="exec-grid" id="execGrid"></div>
     </section>
   </div>
 
@@ -919,7 +869,119 @@
     const AGE_GROUPS = ["21-30", "31-40", "41-50", "51-60", "60+"];
     const TENURE_GROUPS = ["0-2", "3-4", "5-6", "7-8", "9-10", "10+"];
 
+    const EXEC_PLANS = {
+      all: {
+        title: "五、 看完報告後，高階主管要做些什麼？（雙廠區合計 122 人）",
+        desc: "兼顧庫米拉「近期高齡屆退」與吉大港「超資深固化、缺新血」的雙軌治理建議",
+        cards: [
+          {
+            h3: "1. 短期（0～6 個月）：止血與高齡交接",
+            badge: "立即拍板",
+            cls: "badge-red",
+            items: [
+              "<strong>核定 60 歲以上與 55～59 歲名單續任／退場時程</strong>：針對庫米拉 3 位 60+ 人員與雙廠區共 12 位 55～59 歲人員，逐一確認未來 1～3 年留任或退休計畫，避免無預警退場。",
+              "<strong>強制指定 14+ 年超資深人員「代理人與 SOP 交接」</strong>：雙廠區共 21 位年資逾 14 年人員掌握核心現場經驗，要求限期完成關鍵流程文件化與第二人備援。",
+              "<strong>盤點庫米拉近兩年 41+ 歲新進人員適任度</strong>：檢視 11 位 41～52 歲陸籍新進人員的試用／上手狀況與留任風險，確認是否真正補到現場缺口。"
+            ]
+          },
+          {
+            h3: "2. 中期（6～18 個月）：重建接班梯隊",
+            badge: "組織培育",
+            cls: "badge-amber",
+            items: [
+              "<strong>在吉大港導入「30～40 歲儲備幹部／輪調歷練」</strong>：打破吉大港 10+ 年年資佔比逾半（53.45%）、近四年僅補 5 人的固化狀態，安排中生代或跨廠區人才進入現場跟崗接班。",
+              "<strong>修正外派招募畫像，設定「40 歲以下招募比重」</strong>：檢討目前外派招募管道與面試標準，避免用人主管只挑 45 歲以上「即戰力」而忽略可培養的年輕人才。",
+              "<strong>檢視外派薪資福利與休假制度對年輕世代吸引力</strong>：針對 21～30 歲僅 2 人的現況，評估外派津貼、返鄉假天數、職涯發展路徑與駐廠生活支持措施。"
+            ]
+          },
+          {
+            h3: "3. 長期（18 個月以上）：降低單一依賴",
+            badge: "策略轉型",
+            cls: "badge-slate",
+            items: [
+              "<strong>建立孟加拉本土幹部（Local Staff）接替機制</strong>：目前陸籍佔 86.07%、台籍佔 13.93%，需制定本土基層／中階主管培育計畫，降低跨國派駐成本與簽證／流動風險。",
+              "<strong>導入中高齡健康管理與職務再設計</strong>：雙廠區 51 歲以上佔 36.89%（45 人），結合定期健康追蹤、輪班／工時調整與現場省力輔具，延長資深戰力健康在職年限。",
+              "<strong>建立跨廠區人力儀表板與年度退休缺口預警</strong>：統一底表年齡／年資區間分組規則，納入部門／職等與近一年入離職率，每季追蹤人力缺口與接班覆蓋率。"
+            ]
+          }
+        ]
+      },
+      kumira: {
+        title: "五、 看完報告後，高階主管要做些什麼？（孟加拉-庫米拉 64 人）",
+        desc: "聚焦庫米拉「60+ 歲已出現屆退（3 人）、51+ 歲佔 43.75%、新進 12 人中有 11 人為 41+ 歲」的急迫課題",
+        cards: [
+          {
+            h3: "1. 短期（0～6 個月）：高齡退場與交接",
+            badge: "庫米拉優先",
+            cls: "badge-red",
+            items: [
+              "<strong>確認 3 位 60+ 歲與 6 位 55～58 歲人員交接時程</strong>：盤點鄭O坤（66 歲、年資 28.46 年）、江O彥（62 歲）、譚O根（62 歲）及 6 位 55～58 歲資深幹部，確立留任或退場與接替人選。",
+              "<strong>盤點庫米拉 9 位 14+ 年超資深人員關鍵技能</strong>：針對高年資骨幹建立備援代理人與現場作業 SOP，降低單一老將離退對產線的衝擊。",
+              "<strong>追蹤近兩年 11 位 41+ 歲陸籍新進人員留任與上手</strong>：檢視新進熟齡人員的適應狀況與流動率，確認是否解決現場缺工。"
+            ]
+          },
+          {
+            h3: "2. 中期（6～18 個月）：翻轉「新進偏老」招募",
+            badge: "招募調整",
+            cls: "badge-amber",
+            items: [
+              "<strong>設定庫米拉新進人員「40 歲以下」招募目標</strong>：改變目前只補進 41～52 歲熟齡人員的結構，避免短期內剛補人又面臨屆退。",
+              "<strong>補強 31～40 歲中生代儲備（目前僅 6 人）</strong>：透過內部升遷、跨廠區支援或外部招募，建立可接手現場管理的 35～40 歲梯隊。",
+              "<strong>優化駐廠生活與返鄉假制度吸引年輕人才</strong>：針對 21～30 歲僅 1 人（蔡O雯，30 歲）的現況，檢視外派誘因是否能吸引 30～35 歲人才。"
+            ]
+          },
+          {
+            h3: "3. 長期（18 個月以上）：健康管理與本土化",
+            badge: "長期布局",
+            cls: "badge-slate",
+            items: [
+              "<strong>強化 51 歲以上（28 人）健康追蹤與職務再設計</strong>：中高齡佔比達 43.75%，需搭配健康檢查、體力負荷評估與工時／輪班彈性。",
+              "<strong>培育孟加拉本土幹部接手例行管理</strong>：目前陸籍佔 84.38%、台籍 15.63%，逐步培養本土幹部降低高齡外派依賴。",
+              "<strong>每季追蹤退休缺口與接班進度</strong>：將庫米拉 55 歲以上共 9 人納入高階主管季會追蹤清單。"
+            ]
+          }
+        ]
+      },
+      chittagong: {
+        title: "五、 看完報告後，高階主管要做些什麼？（孟加拉-吉大港 58 人）",
+        desc: "聚焦吉大港「平均年資 10.32 年、10+ 年佔 53.45%（31 人）、近四年僅補 5 人」的固化與 5～10 年後接班潮",
+        cards: [
+          {
+            h3: "1. 短期（0～6 個月）：盤點老將與知識留存",
+            badge: "吉大港優先",
+            cls: "badge-amber",
+            items: [
+              "<strong>盤點 6 位 55～57 歲準屆退人員接班計畫</strong>：雖尚無 60+ 歲人員，但徐O清、呂O彰、賀O良、王O輝、鄭O、周O田已屆 55～57 歲，需提前啟動交接。",
+              "<strong>鎖定 31 位 10+ 年資深人員（含 12 位 14+ 年）做經驗傳承</strong>：吉大港高度依賴資深幹部，需將隱性經驗轉化為標準流程與雙人備援。",
+              "<strong>檢視近四年僅補 5 人的用人需求</strong>：確認是編制凍結、招募困難或用人主管不放人，避免等到缺人時才急招。"
+            ]
+          },
+          {
+            h3: "2. 中期（6～18 個月）：打破固化、放入新血",
+            badge: "梯隊導入",
+            cls: "badge-amber",
+            items: [
+              "<strong>導入 30～40 歲儲備幹部或跨廠區輪調</strong>：目前 41-50 歲且 9 年以上高達 30 人，5～10 年後將集體老化，需趁現有老將還在時帶出接班人。",
+              "<strong>建立年輕外派人員（21～35 歲）導入機制</strong>：目前 21～30 歲僅 1 人（姚O，23 歲），需規劃循序漸進的駐廠歷練與師徒制。",
+              "<strong>檢討台籍幹部配置（目前僅 7 人）</strong>：評估台籍幹部在吉大港的角色定位與輪替安排。"
+            ]
+          },
+          {
+            h3: "3. 長期（18 個月以上）：接班梯隊與本土化",
+            badge: "長期布局",
+            cls: "badge-slate",
+            items: [
+              "<strong>制定 5～10 年梯次接班時間表</strong>：針對目前 41～50 歲主力幹部（35 人），分批規劃未來 5～10 年的接棒與職務調整。",
+              "<strong>推進孟加拉本土幹部培養</strong>：目前陸籍佔 87.93%，透過本土幹部養成降低長期外派人力成本與流動風險。",
+              "<strong>建立定期人力結構與離職預警</strong>：低流動不代表無風險，需追蹤資深人員倦怠度與健康狀況。"
+            ]
+          }
+        ]
+      }
+    };
+
     let currentScope = "all";
+    let currentRosterSite = "all";
     let currentFilter = "all";
     let currentSearch = "";
 
@@ -931,6 +993,13 @@
         return EMPLOYEES.filter(e => e.site === "孟加拉-吉大港");
       }
       return EMPLOYEES;
+    }
+
+    function getRosterSiteData() {
+      if (currentRosterSite !== "all") {
+        return EMPLOYEES.filter(e => e.site === currentRosterSite);
+      }
+      return getScopedData();
     }
 
     function avg(arr, key) {
@@ -1129,7 +1198,7 @@
     }
 
     function renderFilterPills() {
-      const base = getScopedData().map(p => ({ ...p, tags: getTagsForPerson(p) }));
+      const base = getRosterSiteData().map(p => ({ ...p, tags: getTagsForPerson(p) }));
       const watchlistAll = base.filter(p => p.tags.length > 0);
       const counts = {
         all: watchlistAll.length,
@@ -1149,15 +1218,14 @@
         { key: "newOld41", label: `41+歲且0-2年新進（${counts.newOld41}人）` }
       ];
 
-      const container = document.getElementById("rosterFilters");
-      container.innerHTML = defs.map(d => `
+      document.getElementById("rosterFilters").innerHTML = defs.map(d => `
         <button class="pill-btn ${currentFilter === d.key ? "active" : ""}" data-filter="${d.key}">${d.label}</button>
       `).join("");
     }
 
     function renderRoster() {
       renderFilterPills();
-      const base = getScopedData();
+      const base = getRosterSiteData();
       const q = currentSearch.trim().toLowerCase();
 
       const watchlist = base
@@ -1175,7 +1243,7 @@
 
       const tbody = document.getElementById("rosterTableBody");
       if (!watchlist.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">查無符合篩選條件的人員。</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">目前條件下無符合的人員（可改選「全部重點名單」或切換廠區）。</td></tr>`;
       } else {
         tbody.innerHTML = watchlist.map(p => `
           <tr>
@@ -1191,7 +1259,45 @@
         `).join("");
       }
 
-      document.getElementById("rosterCountNote").textContent = `目前顯示 ${watchlist.length} 位重點關注人員（依年齡與年資由高至低排序）。`;
+      const siteText = currentRosterSite === "all"
+        ? (currentScope === "all" ? "雙廠區合計" : currentScope === "kumira" ? "孟加拉-庫米拉" : "孟加拉-吉大港")
+        : currentRosterSite;
+
+      document.getElementById("rosterCountNote").textContent = `目前範圍：${siteText}｜顯示 ${watchlist.length} 位重點關注人員（依年齡與年資由高至低排序）。`;
+    }
+
+    function renderExecActions() {
+      const plan = EXEC_PLANS[currentScope] || EXEC_PLANS.all;
+      document.getElementById("execTitle").textContent = plan.title;
+      document.getElementById("execDesc").textContent = plan.desc;
+
+      document.getElementById("execGrid").innerHTML = plan.cards.map((card, cIdx) => `
+        <div class="exec-card">
+          <div class="exec-card-header">
+            <h3>${card.h3}</h3>
+            <span class="badge ${card.cls}">${card.badge}</span>
+          </div>
+          <ul class="action-list">
+            ${card.items.map((txt, iIdx) => {
+              const id = `act_${currentScope}_${cIdx}_${iIdx}`;
+              return `
+                <li class="action-item">
+                  <input type="checkbox" id="${id}" />
+                  <label for="${id}">${txt}</label>
+                </li>
+              `;
+            }).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("#execGrid .action-item input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const li = cb.closest(".action-item");
+          if (cb.checked) li.classList.add("done");
+          else li.classList.remove("done");
+        });
+      });
     }
 
     // Event bindings
@@ -1201,8 +1307,22 @@
       document.querySelectorAll("#scopeTabs .tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       currentScope = btn.dataset.scope;
+      currentRosterSite = "all";
+      document.querySelectorAll("#rosterSitePills .site-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.rsite === "all");
+      });
       renderOverview();
       renderMatrix();
+      renderRoster();
+      renderExecActions();
+    });
+
+    document.getElementById("rosterSitePills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".site-pill");
+      if (!btn) return;
+      document.querySelectorAll("#rosterSitePills .site-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentRosterSite = btn.dataset.rsite;
       renderRoster();
     });
 
@@ -1218,18 +1338,11 @@
       renderRoster();
     });
 
-    document.querySelectorAll(".action-item input[type='checkbox']").forEach(cb => {
-      cb.addEventListener("change", () => {
-        const li = cb.closest(".action-item");
-        if (cb.checked) li.classList.add("done");
-        else li.classList.remove("done");
-      });
-    });
-
     // Initial render
     renderOverview();
     renderMatrix();
     renderRoster();
+    renderExecActions();
   </script>
 </body>
 </html>

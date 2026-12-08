@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孟加拉雙廠區人力結構分析報告（庫米拉＋吉大港）</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-subtle: #f2f0eb;
+      --text: #1c1b18;
+      --text-muted: #5c5850;
+      --border: #e5e1d8;
+      --accent: #b83b2a;
+      --accent-soft: #fdf2f0;
+      --accent-border: #f3cbc5;
+      --slate: #2c3e50;
+      --slate-soft: #eef2f6;
+      --amber: #9a5b13;
+      --amber-soft: #fef7ec;
+      --emerald: #1e6b4b;
+      --emerald-soft: #edf7f2;
+      --shadow: 0 4px 20px rgba(28, 27, 24, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Header */
+    header.report-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1.report-title {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .report-subtitle {
+      margin: 0 0 24px;
+      font-size: 15.5px;
+      color: var(--text-muted);
+      max-width: 820px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Sticky Filter Bar */
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #cbc5b8;
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .quick-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 6px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .quick-nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    section.card-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .kpi-value.accent {
+      color: var(--accent);
+    }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Callout & Notes */
+    .callout {
+      background: var(--surface-subtle);
+      border-left: 4px solid var(--slate);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 18px 0;
+      font-size: 14.5px;
+    }
+
+    .callout.warn {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+    }
+
+    .note-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td.center, th.center {
+      text-align: center;
+    }
+
+    tr.total-row td {
+      font-weight: 700;
+      background: #faf9f6;
+      border-top: 2px solid #d4cfc3;
+    }
+
+    tbody tr:hover {
+      background: #fcfbf9;
+    }
+
+    /* Heatmap / Matrix Cells */
+    .matrix-cell {
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 68px;
+      border-radius: 6px;
+    }
+
+    .heat-0 { color: #b8b3a8; font-weight: 500; }
+    .heat-1 { background: #fdf4f2; color: #7c2d22; }
+    .heat-2 { background: #fae1dc; color: #7c2d22; }
+    .heat-3 { background: #f4c2b8; color: #631d14; }
+    .heat-4 { background: #e89687; color: #47110b; }
+    .heat-5 { background: #c84b38; color: #ffffff; }
+
+    /* Two-column Comparison Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      background: #fdfcfa;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .panel ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .panel li {
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-red {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #f2d5a7;
+    }
+
+    .badge-slate {
+      background: var(--slate-soft);
+      color: var(--slate);
+      border: 1px solid #cdd7e2;
+    }
+
+    .badge-green {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #bce0cf;
+    }
+
+    /* Roster Controls */
+    .roster-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      min-width: 220px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid #d4cfc3;
+      border-color: #9e9788;
+    }
+
+    /* Executive Action Checklist */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .exec-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      background: var(--surface);
+    }
+
+    .exec-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .exec-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .action-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+    }
+
+    .action-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px dashed var(--border);
+      font-size: 14.5px;
+    }
+
+    .action-item:first-child {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .action-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .action-item.done label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .toolbar {
+        display: none;
+      }
+      .container {
+        padding: 0;
+        max-width: 100%;
+      }
+      section.card-section, header.report-header {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header.report-header, section.card-section {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Report Header -->
+    <header class="report-header">
+      <span class="eyebrow">人力結構盤點與接班風險報告（精準驗算版）</span>
+      <h1 class="report-title">孟加拉雙廠區人力結構分析報告：庫米拉 ＋ 吉大港</h1>
+      <p class="report-subtitle">
+        彙整「孟加拉-庫米拉（64 人）」與「孟加拉-吉大港（58 人）」共 122 位編制人員之籍貫、年齡與年資結構，對照雙廠區差異風險、重點關注名單，並提供高階主管決策與行動清單。
+      </p>
+      <div class="meta-bar">
+        <div class="meta-item"><strong>涵蓋據點：</strong>孟加拉-庫米拉（64 人）、孟加拉-吉大港（58 人）</div>
+        <div class="meta-item"><strong>分析總人數：</strong>122 人（台籍 17 人 / 陸籍 105 人）</div>
+        <div class="meta-item"><strong>報告日期：</strong>2026 年 12 月</div>
+      </div>
+    </header>
+
+    <!-- Sticky View & Navigation Toolbar -->
+    <div class="toolbar" role="region" aria-label="檢視切換與章節導覽">
+      <div class="tab-group" id="scopeTabs">
+        <button class="tab-btn active" data-scope="all">雙廠區合計（122 人）</button>
+        <button class="tab-btn" data-scope="kumira">孟加拉-庫米拉（64 人）</button>
+        <button class="tab-btn" data-scope="chittagong">孟加拉-吉大港（58 人）</button>
+      </div>
+      <nav class="quick-nav">
+        <a href="#overview">一、結構總覽</a>
+        <a href="#matrix">二、年齡×年資矩陣</a>
+        <a href="#comparison">三、雙廠區比較</a>
+        <a href="#roster">四、重點名單</a>
+        <a href="#exec-actions">五、高階主管行動</a>
+      </nav>
+    </div>
+
+    <!-- Section 1: Overview -->
+    <section class="card-section" id="overview">
+      <div class="section-head">
+        <h2 class="section-title" id="overviewTitle">一、 籍貫與人力結構總覽（雙廠區合計 122 人）</h2>
+        <p class="section-desc">依籍貫拆解人數占比、平均年齡、平均年資、51 歲以上高齡與 10+ 年資深分布</p>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>編制地 / 籍貫</th>
+              <th class="num">人數</th>
+              <th class="num">占比</th>
+              <th class="num">平均年齡</th>
+              <th class="num">平均年資</th>
+              <th class="num">51歲以上人數（占比）</th>
+              <th class="num">10+年資深人數</th>
+            </tr>
+          </thead>
+          <tbody id="overviewTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="callout" id="overviewInsights"></div>
+      <p class="note-text" id="overviewFootnote"></p>
+    </section>
+
+    <!-- Section 2: Age x Tenure Matrix -->
+    <section class="card-section" id="matrix">
+      <div class="section-head">
+        <h2 class="section-title" id="matrixTitle">二、 「年齡區間 × 年資區間」交叉矩陣</h2>
+        <p class="section-desc">依底表「幾歲參數」與「年資區間」統計；顏色越深代表人數越集中</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>年齡區間</th>
+              <th class="center">0-2年</th>
+              <th class="center">3-4年</th>
+              <th class="center">5-6年</th>
+              <th class="center">7-8年</th>
+              <th class="center">9-10年</th>
+              <th class="center">10+年</th>
+              <th class="num">合計</th>
+            </tr>
+          </thead>
+          <tbody id="matrixTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" id="matrixInsights"></div>
+    </section>
+
+    <!-- Section 3: Cross-Site Comparison -->
+    <section class="card-section" id="comparison">
+      <div class="section-head">
+        <h2 class="section-title">三、 庫米拉 ＋ 吉大港 雙廠區問題比較</h2>
+        <p class="section-desc">兩地皆高度仰賴陸籍人力與缺乏 30 歲以下新血，但老化階段與流動型態截然不同</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">比較維度</th>
+              <th style="width: 27%;">孟加拉-庫米拉（64 人）</th>
+              <th style="width: 27%;">孟加拉-吉大港（58 人）</th>
+              <th style="width: 28%;">雙廠區核心問題診斷</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 高齡與屆退急迫性</strong></td>
+              <td><span class="badge badge-red">短期警報</span><br>51歲以上：<strong>28人（43.75%）</strong><br>60歲以上：<strong>3人</strong>（66歲1人、62歲2人）</td>
+              <td><span class="badge badge-amber">中期隱憂</span><br>51歲以上：<strong>17人（29.31%）</strong><br>60歲以上：<strong>0人</strong>（55-57歲有6人）</td>
+              <td>庫米拉面臨<strong>「現在進行式」</strong>退休潮（1～3年內有人到齡）；吉大港則是<strong>「5～10年後」</strong>集中爆發。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 年資與經驗傳承</strong></td>
+              <td>平均年資：<strong>6.71 年</strong><br>10+年：<strong>9人（14.06%）</strong><br>14+年超資深：<strong>9人</strong></td>
+              <td>平均年資：<strong>10.32 年</strong><br>10+年：<strong>31人（53.45%）</strong><br>14+年超資深：<strong>12人</strong></td>
+              <td>吉大港逾半數人員年資破 10 年（9年以上高達47人），現場高度依賴老將；一旦離職或調動，知識斷層衝擊大。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 人才補充與新血</strong></td>
+              <td>0-2年新進：<strong>12人（18.75%）</strong><br>其中 41 歲以上佔 <strong>11人</strong>（全為陸籍）</td>
+              <td>0-2年新進：<strong>4人（6.90%）</strong><br>3-4年僅 <strong>1人</strong>（近4年僅補5人）</td>
+              <td>庫米拉<strong>「補得到人但補不進年輕人」</strong>；吉大港<strong>「團隊固化、幾乎無新陳代謝」</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 青年與中生代斷層</strong></td>
+              <td>21-30歲：<strong>1人（1.56%）</strong><br>31-40歲：<strong>6人（9.38%）</strong></td>
+              <td>21-30歲：<strong>1人（1.72%）</strong><br>31-40歲：<strong>5人（8.62%）</strong></td>
+              <td>合計 122 人中，<strong>30歲以下僅 2 人（1.64%）</strong>、40歲以下僅 13 人（10.66%），接班梯隊嚴重不足。</td>
+            </tr>
+            <tr>
+              <td><strong>5. 籍貫與台籍幹部</strong></td>
+              <td>陸籍 84.38%（54人）<br>台籍 15.63%（10人，5人51歲以上）</td>
+              <td>陸籍 87.93%（51人）<br>台籍 12.07%（7人，3人51歲以上）</td>
+              <td>陸籍合計佔 <strong>86.07%</strong>，且台籍亦有 8/17（47.06%）在 51 歲以上，外派梯隊青黃不接。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>庫米拉頭號問題：高齡臨界 ＋ 新進偏老</h3>
+          <ul>
+            <li>已有 3 位 60 歲以上高齡人員（66 歲 1 人、62 歲 2 人）及 6 位 55～58 歲資深幹部，未來 3～5 年退場壓力最直接。</li>
+            <li>近兩年 12 位新進人員中有 11 位是 41～52 歲陸籍，招募慣性偏向熟齡轉職，難帶動年輕化。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>吉大港頭號問題：過度固化 ＋ 缺乏新血</h3>
+          <ul>
+            <li>平均年資高達 10.32 年、10 年以上佔 53.45%（31 人），短期看似穩定，但近四年僅補進 5 人，缺乏新血與輪調。</li>
+            <li>41-50 歲且 9 年以上高達 30 人，5～10 年後將集體邁入高齡階段，若無提前帶教恐現接班真空。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Key Watchlist & Roster -->
+    <section class="card-section" id="roster">
+      <div class="section-head">
+        <h2 class="section-title">四、 重點關注名單與人員明細</h2>
+        <p class="section-desc">可依風險標籤篩選或搜尋姓名／廠區／籍貫（按鈕人數會隨上方廠區切換自動更新）</p>
+      </div>
+
+      <div class="roster-controls">
+        <div class="filter-pills" id="rosterFilters"></div>
+        <input type="search" class="search-input" id="rosterSearch" placeholder="搜尋姓名、廠區、籍貫或年齡..." aria-label="搜尋人員名單" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>廠區</th>
+              <th>姓名</th>
+              <th>籍貫</th>
+              <th class="num">年齡</th>
+              <th class="num">年資（年）</th>
+              <th>年齡區間</th>
+              <th>年資區間</th>
+              <th>關注標籤</th>
+            </tr>
+          </thead>
+          <tbody id="rosterTableBody"></tbody>
+        </table>
+      </div>
+      <p class="note-text" id="rosterCountNote"></p>
+    </section>
+
+    <!-- Section 5: Executive Actions -->
+    <section class="card-section" id="exec-actions">
+      <div class="section-head">
+        <h2 class="section-title">五、 看完報告後，高階主管要做些什麼？</h2>
+        <p class="section-desc">建議將人力盤點轉化為具體治理決策（勾選項目可追蹤推進進度）</p>
+      </div>
+
+      <div class="exec-grid">
+        <div class="exec-card">
+          <div class="exec-card-header">
+            <h3>1. 短期（0～6 個月）：止血與高齡交接</h3>
+            <span class="badge badge-red">立即拍板</span>
+          </div>
+          <ul class="action-list">
+            <li class="action-item">
+              <input type="checkbox" id="act1" />
+              <label for="act1"><strong>核定 60 歲以上與 55～59 歲名單續任／退場時程</strong>：針對庫米拉 3 位 60+ 人員與雙廠區共 12 位 55～59 歲人員，逐一確認未來 1～3 年留任或退休計畫，避免無預警退場。</label>
+            </li>
+            <li class="action-item">
+              <input type="checkbox" id="act2" />
+              <label for="act2"><strong>強制指定 14+ 年超資深人員「代理人與 SOP 交接」</strong>：雙廠區共 21 位年資逾 14 年人員掌握核心現場經驗，要求限期完成關鍵流程文件化與第二人備援。</label>
+            </li>
+            <li class="action-item">
+              <input type="checkbox" id="act3" />
+              <label for="act3"><strong>盤點庫米拉近兩年 41+ 歲新進人員適任度</strong>：檢視 11 位 41～52 歲陸籍新進人員的試用／上手狀況與留任風險，確認是否真正補到現場缺口。</label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="exec-card">
+          <div class="exec-card-header">
+            <h3>2. 中期（6～18 個月）：重建接班梯隊</h3>
+            <span class="badge badge-amber">組織培育</span>
+          </div>
+          <ul class="action-list">
+            <li class="action-item">
+              <input type="checkbox" id="act4" />
+              <label for="act4"><strong>在吉大港導入「30～40 歲儲備幹部／輪調歷練」</strong>：打破吉大港 10+ 年年資佔比逾半（53.45%）、近四年僅補 5 人的固化狀態，安排中生代或跨廠區人才進入現場跟崗接班。</label>
+            </li>
+            <li class="action-item">
+              <input type="checkbox" id="act5" />
+              <label for="act5"><strong>修正外派招募畫像，設定「40 歲以下招募比重」</strong>：檢討目前外派招募管道與面試標準，避免用人主管只挑 45 歲以上「即戰力」而忽略可培養的年輕人才。</label>
+            </li>
+            <li class="action-item">
+              <input type="checkbox" id="act6" />
+              <label for="act6"><strong>檢視外派薪資福利與休假制度對年輕世代吸引力</strong>：針對 21～30 歲僅 2 人的現況，評估外派津貼、返鄉假天數、職涯發展路徑與駐廠生活支持措施。</label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="exec-card">
+          <div class="exec-card-header">
+            <h3>3. 長期（18 個月以上）：降低單一依賴</h3>
+            <span class="badge badge-slate">策略轉型</span>
+          </div>
+          <ul class="action-list">
+            <li class="action-item">
+              <input type="checkbox" id="act7" />
+              <label for="act7"><strong>建立孟加拉本土幹部（Local Staff）接替機制</strong>：目前陸籍佔 86.07%、台籍佔 13.93%，需制定本土基層／中階主管培育計畫，降低跨國派駐成本與簽證／流動風險。</label>
+            </li>
+            <li class="action-item">
+              <input type="checkbox" id="act8" />
+              <label for="act8"><strong>導入中高齡健康管理與職務再設計</strong>：雙廠區 51 歲以上佔 36.89%（45 人），結合定期健康追蹤、輪班／工時調整與現場省力輔具，延長資深戰力健康在職年限。</label>
+            </li>
+            <li class="action-item">
+              <input type="checkbox" id="act9" />
+              <label for="act9"><strong>建立跨廠區人力儀表板與年度退休缺口預警</strong>：統一底表年齡／年資區間分組規則，納入部門／職等與近一年入離職率，每季追蹤人力缺口與接班覆蓋率。</label>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Raw dataset (122 employees across Kumira = 64 and Chittagong = 58)
+    const EMPLOYEES = [
+      // Kumira (64)
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 21.16, age: 51, ageGroup: "51-60", tenureGroup: "10+", name: "吳O鼎" },
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 4.3, age: 38, ageGroup: "31-40", tenureGroup: "5-6", name: "謝O蘋" },
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 1.88, age: 30, ageGroup: "21-30", tenureGroup: "0-2", name: "蔡O雯" },
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 4.16, age: 52, ageGroup: "51-60", tenureGroup: "5-6", name: "黃O菖" },
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 5.96, age: 33, ageGroup: "31-40", tenureGroup: "5-6", name: "宋O筠" },
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 4, age: 49, ageGroup: "41-50", tenureGroup: "3-4", name: "鍾O業" },
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 28.46, age: 66, ageGroup: "60+", tenureGroup: "10+", name: "鄭O坤" },
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 4.2, age: 62, ageGroup: "60+", tenureGroup: "5-6", name: "江O彥" },
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 2.05, age: 37, ageGroup: "31-40", tenureGroup: "3-4", name: "張O莉" },
+      { site: "孟加拉-庫米拉", nat: "台籍", tenure: 2.5, age: 56, ageGroup: "51-60", tenureGroup: "3-4", name: "陳O志" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 3.56, age: 54, ageGroup: "51-60", tenureGroup: "3-4", name: "劉O雙" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 5.2, age: 50, ageGroup: "41-50", tenureGroup: "5-6", name: "王O峰" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 3.21, age: 44, ageGroup: "41-50", tenureGroup: "3-4", name: "鄭O艷" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 1.28, age: 52, ageGroup: "51-60", tenureGroup: "0-2", name: "劉O洪" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 6.77, age: 51, ageGroup: "51-60", tenureGroup: "7-8", name: "黎O霞" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 5.76, age: 48, ageGroup: "41-50", tenureGroup: "5-6", name: "張O陽" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 1.57, age: 50, ageGroup: "41-50", tenureGroup: "0-2", name: "趙O霞" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 3.81, age: 49, ageGroup: "41-50", tenureGroup: "3-4", name: "王O鋒" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 5.15, age: 54, ageGroup: "51-60", tenureGroup: "5-6", name: "鐘O英" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 3.6, age: 52, ageGroup: "51-60", tenureGroup: "3-4", name: "李O吾" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 14.82, age: 50, ageGroup: "41-50", tenureGroup: "10+", name: "陳O云" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 8.95, age: 43, ageGroup: "41-50", tenureGroup: "9-10", name: "蔣O平" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 5.08, age: 47, ageGroup: "41-50", tenureGroup: "5-6", name: "李O" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 16.58, age: 55, ageGroup: "51-60", tenureGroup: "10+", name: "曹O宗" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 15.22, age: 58, ageGroup: "51-60", tenureGroup: "10+", name: "譚O" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 3.56, age: 53, ageGroup: "51-60", tenureGroup: "3-4", name: "譚O里" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 0.32, age: 41, ageGroup: "41-50", tenureGroup: "0-2", name: "管O" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 9.54, age: 48, ageGroup: "41-50", tenureGroup: "9-10", name: "劉O云" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 3.47, age: 52, ageGroup: "51-60", tenureGroup: "3-4", name: "龍O南" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 0.63, age: 44, ageGroup: "41-50", tenureGroup: "0-2", name: "陳O芬" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 0.35, age: 46, ageGroup: "41-50", tenureGroup: "0-2", name: "盧O麗" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 8.52, age: 48, ageGroup: "41-50", tenureGroup: "9-10", name: "胡O平" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 6.92, age: 51, ageGroup: "51-60", tenureGroup: "7-8", name: "王O輝" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 16.4, age: 57, ageGroup: "51-60", tenureGroup: "10+", name: "汪O雄" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 14.64, age: 52, ageGroup: "51-60", tenureGroup: "10+", name: "汪O林" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 9.83, age: 44, ageGroup: "41-50", tenureGroup: "9-10", name: "姬O月" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 7.58, age: 38, ageGroup: "31-40", tenureGroup: "7-8", name: "蘭O平" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 6.92, age: 56, ageGroup: "51-60", tenureGroup: "7-8", name: "肖O六" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 14.43, age: 45, ageGroup: "41-50", tenureGroup: "10+", name: "黎O" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 9.89, age: 36, ageGroup: "31-40", tenureGroup: "9-10", name: "曾O" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 15.08, age: 53, ageGroup: "51-60", tenureGroup: "10+", name: "張O山" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 9.92, age: 58, ageGroup: "51-60", tenureGroup: "9-10", name: "肖O康" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 5.1, age: 52, ageGroup: "51-60", tenureGroup: "5-6", name: "陳O連" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 3.89, age: 52, ageGroup: "51-60", tenureGroup: "3-4", name: "曠O華" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 8.59, age: 46, ageGroup: "41-50", tenureGroup: "9-10", name: "黎O超" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 8.75, age: 46, ageGroup: "41-50", tenureGroup: "9-10", name: "趙O闖" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 3.78, age: 42, ageGroup: "41-50", tenureGroup: "3-4", name: "曹O平" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 3.73, age: 46, ageGroup: "41-50", tenureGroup: "3-4", name: "賀O光" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 6.1, age: 62, ageGroup: "60+", tenureGroup: "7-8", name: "譚O根" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 0.51, age: 47, ageGroup: "41-50", tenureGroup: "0-2", name: "胡O莉" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 6.07, age: 45, ageGroup: "41-50", tenureGroup: "7-8", name: "李O建" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 8.11, age: 54, ageGroup: "51-60", tenureGroup: "9-10", name: "歐O德" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 7.02, age: 41, ageGroup: "41-50", tenureGroup: "7-8", name: "譚O鵬" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 1.67, age: 51, ageGroup: "51-60", tenureGroup: "0-2", name: "魏O娥" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 1.57, age: 50, ageGroup: "41-50", tenureGroup: "0-2", name: "陳O容" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 0.38, age: 43, ageGroup: "41-50", tenureGroup: "0-2", name: "楊O" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 0.29, age: 50, ageGroup: "41-50", tenureGroup: "0-2", name: "賓O船" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 5.78, age: 40, ageGroup: "31-40", tenureGroup: "5-6", name: "劉O" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 1.41, age: 44, ageGroup: "41-50", tenureGroup: "0-2", name: "王O娜" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 5.1, age: 53, ageGroup: "51-60", tenureGroup: "5-6", name: "熊O紅" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 9.78, age: 51, ageGroup: "51-60", tenureGroup: "9-10", name: "董O紅" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 7.02, age: 53, ageGroup: "51-60", tenureGroup: "7-8", name: "蒯O云" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 8.75, age: 47, ageGroup: "41-50", tenureGroup: "9-10", name: "劉O春" },
+      { site: "孟加拉-庫米拉", nat: "陸籍", tenure: 8.61, age: 43, ageGroup: "41-50", tenureGroup: "9-10", name: "鄭O" },
+
+      // Chittagong (58)
+      { site: "孟加拉-吉大港", nat: "台籍", tenure: 4.27, age: 57, ageGroup: "51-60", tenureGroup: "5-6", name: "徐O清" },
+      { site: "孟加拉-吉大港", nat: "台籍", tenure: 1.59, age: 52, ageGroup: "51-60", tenureGroup: "0-2", name: "謝O聰" },
+      { site: "孟加拉-吉大港", nat: "台籍", tenure: 9.72, age: 45, ageGroup: "41-50", tenureGroup: "9-10", name: "劉O亨" },
+      { site: "孟加拉-吉大港", nat: "台籍", tenure: 16.03, age: 48, ageGroup: "41-50", tenureGroup: "10+", name: "何O霖" },
+      { site: "孟加拉-吉大港", nat: "台籍", tenure: 9.78, age: 32, ageGroup: "31-40", tenureGroup: "9-10", name: "范O瑋" },
+      { site: "孟加拉-吉大港", nat: "台籍", tenure: 2.02, age: 47, ageGroup: "41-50", tenureGroup: "3-4", name: "胡O文" },
+      { site: "孟加拉-吉大港", nat: "台籍", tenure: 9.36, age: 57, ageGroup: "51-60", tenureGroup: "9-10", name: "呂O彰" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 8.17, age: 39, ageGroup: "31-40", tenureGroup: "9-10", name: "李O明" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 8.08, age: 46, ageGroup: "41-50", tenureGroup: "9-10", name: "吳O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 15.56, age: 45, ageGroup: "41-50", tenureGroup: "10+", name: "郭O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 13.85, age: 47, ageGroup: "41-50", tenureGroup: "10+", name: "劉O群" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 0.78, age: 23, ageGroup: "21-30", tenureGroup: "0-2", name: "姚O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 9.33, age: 47, ageGroup: "41-50", tenureGroup: "9-10", name: "王O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 10.27, age: 48, ageGroup: "41-50", tenureGroup: "10+", name: "王O金" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 8.08, age: 48, ageGroup: "41-50", tenureGroup: "9-10", name: "鄧O佑" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 15.22, age: 46, ageGroup: "41-50", tenureGroup: "10+", name: "彭O連" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 13.41, age: 50, ageGroup: "41-50", tenureGroup: "10+", name: "李O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 11.73, age: 50, ageGroup: "41-50", tenureGroup: "10+", name: "李O明" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 8.51, age: 39, ageGroup: "31-40", tenureGroup: "9-10", name: "夏O勇" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 5.08, age: 48, ageGroup: "41-50", tenureGroup: "5-6", name: "張O華" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 12.71, age: 44, ageGroup: "41-50", tenureGroup: "10+", name: "匡O龍" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 8.78, age: 55, ageGroup: "51-60", tenureGroup: "9-10", name: "周O田" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 8.63, age: 40, ageGroup: "31-40", tenureGroup: "9-10", name: "肖O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 16.36, age: 51, ageGroup: "51-60", tenureGroup: "10+", name: "梁O蘭" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 11.17, age: 51, ageGroup: "51-60", tenureGroup: "10+", name: "成O姿" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 11.17, age: 52, ageGroup: "51-60", tenureGroup: "10+", name: "鄧O華" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 10.31, age: 43, ageGroup: "41-50", tenureGroup: "10+", name: "何O紅" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 7.32, age: 51, ageGroup: "51-60", tenureGroup: "7-8", name: "陸O霞" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 10.65, age: 45, ageGroup: "41-50", tenureGroup: "10+", name: "黃O義" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 13.42, age: 49, ageGroup: "41-50", tenureGroup: "10+", name: "曹O軍" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 13.36, age: 51, ageGroup: "51-60", tenureGroup: "10+", name: "蒯O芬" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 12.83, age: 47, ageGroup: "41-50", tenureGroup: "10+", name: "趙O軍" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 0.65, age: 40, ageGroup: "31-40", tenureGroup: "0-2", name: "龍O紅" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 11.5, age: 53, ageGroup: "51-60", tenureGroup: "10+", name: "劉O生" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 10.08, age: 51, ageGroup: "51-60", tenureGroup: "10+", name: "劉O珍" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 9.81, age: 46, ageGroup: "41-50", tenureGroup: "9-10", name: "李O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 9.11, age: 47, ageGroup: "41-50", tenureGroup: "9-10", name: "張O亮" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 8.76, age: 47, ageGroup: "41-50", tenureGroup: "9-10", name: "羅O艷" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 5.14, age: 52, ageGroup: "51-60", tenureGroup: "5-6", name: "趙O芬" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 12.73, age: 42, ageGroup: "41-50", tenureGroup: "10+", name: "楊O煥" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 11.13, age: 55, ageGroup: "51-60", tenureGroup: "10+", name: "鄭O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 1.55, age: 44, ageGroup: "41-50", tenureGroup: "0-2", name: "歐O蘭" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 15.7, age: 56, ageGroup: "51-60", tenureGroup: "10+", name: "賀O良" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 8.76, age: 47, ageGroup: "41-50", tenureGroup: "9-10", name: "伍O舫" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 15.18, age: 47, ageGroup: "41-50", tenureGroup: "10+", name: "張O芬" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 15.64, age: 45, ageGroup: "41-50", tenureGroup: "10+", name: "王O群" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 17.81, age: 42, ageGroup: "41-50", tenureGroup: "10+", name: "王O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 12.96, age: 46, ageGroup: "41-50", tenureGroup: "10+", name: "劉O云" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 16.41, age: 44, ageGroup: "41-50", tenureGroup: "10+", name: "張O華" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 15.75, age: 50, ageGroup: "41-50", tenureGroup: "10+", name: "方O琴" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 14.07, age: 46, ageGroup: "41-50", tenureGroup: "10+", name: "廖O糧" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 11.45, age: 50, ageGroup: "41-50", tenureGroup: "10+", name: "李O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 8.98, age: 53, ageGroup: "51-60", tenureGroup: "9-10", name: "張O連" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 15.48, age: 55, ageGroup: "51-60", tenureGroup: "10+", name: "王O輝" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 11.13, age: 54, ageGroup: "51-60", tenureGroup: "10+", name: "唐O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 9.15, age: 44, ageGroup: "41-50", tenureGroup: "9-10", name: "唐O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 7.88, age: 45, ageGroup: "41-50", tenureGroup: "7-8", name: "程O" },
+      { site: "孟加拉-吉大港", nat: "陸籍", tenure: 4.25, age: 50, ageGroup: "41-50", tenureGroup: "5-6", name: "秦O洞" }
+    ];
+
+    const AGE_GROUPS = ["21-30", "31-40", "41-50", "51-60", "60+"];
+    const TENURE_GROUPS = ["0-2", "3-4", "5-6", "7-8", "9-10", "10+"];
+
+    let currentScope = "all";
+    let currentFilter = "all";
+    let currentSearch = "";
+
+    function getScopedData() {
+      if (currentScope === "kumira") {
+        return EMPLOYEES.filter(e => e.site === "孟加拉-庫米拉");
+      }
+      if (currentScope === "chittagong") {
+        return EMPLOYEES.filter(e => e.site === "孟加拉-吉大港");
+      }
+      return EMPLOYEES;
+    }
+
+    function avg(arr, key) {
+      if (!arr.length) return "0.00";
+      const sum = arr.reduce((acc, item) => acc + item[key], 0);
+      return (sum / arr.length).toFixed(2);
+    }
+
+    function renderOverview() {
+      const data = getScopedData();
+      const total = data.length;
+      const avgAge = avg(data, "age");
+      const avgTenure = avg(data, "tenure");
+      const age51Plus = data.filter(e => e.age >= 51).length;
+      const tenure10Plus = data.filter(e => e.tenure >= 10).length;
+      const twCount = data.filter(e => e.nat === "台籍").length;
+      const cnCount = data.filter(e => e.nat === "陸籍").length;
+
+      const scopeLabel = currentScope === "all"
+        ? "雙廠區合計（122 人）"
+        : currentScope === "kumira"
+          ? "孟加拉-庫米拉（64 人）"
+          : "孟加拉-吉大港（58 人）";
+
+      document.getElementById("overviewTitle").textContent = `一、 籍貫與人力結構總覽（${scopeLabel}）`;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">編制總人數</div>
+          <div class="kpi-value">${total} 人</div>
+          <div class="kpi-sub">台籍 ${twCount} 人 / 陸籍 ${cnCount} 人</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">全體平均年齡</div>
+          <div class="kpi-value">${avgAge} 歲</div>
+          <div class="kpi-sub">51 歲以上 ${age51Plus} 人（${((age51Plus / total) * 100).toFixed(2)}%）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">全體平均年資</div>
+          <div class="kpi-value">${avgTenure} 年</div>
+          <div class="kpi-sub">10+ 年資深 ${tenure10Plus} 人（${((tenure10Plus / total) * 100).toFixed(2)}%）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">陸籍人員占比</div>
+          <div class="kpi-value accent">${((cnCount / total) * 100).toFixed(2)}%</div>
+          <div class="kpi-sub">台籍占比 ${((twCount / total) * 100).toFixed(2)}%</div>
+        </div>
+      `;
+
+      const groupsToRender = currentScope === "all"
+        ? [
+            { label: "庫米拉 - 台籍", rows: EMPLOYEES.filter(e => e.site === "孟加拉-庫米拉" && e.nat === "台籍") },
+            { label: "庫米拉 - 陸籍", rows: EMPLOYEES.filter(e => e.site === "孟加拉-庫米拉" && e.nat === "陸籍") },
+            { label: "吉大港 - 台籍", rows: EMPLOYEES.filter(e => e.site === "孟加拉-吉大港" && e.nat === "台籍") },
+            { label: "吉大港 - 陸籍", rows: EMPLOYEES.filter(e => e.site === "孟加拉-吉大港" && e.nat === "陸籍") }
+          ]
+        : [
+            { label: "台籍", rows: data.filter(e => e.nat === "台籍") },
+            { label: "陸籍", rows: data.filter(e => e.nat === "陸籍") }
+          ];
+
+      const tbody = document.getElementById("overviewTableBody");
+      tbody.innerHTML = groupsToRender.map(g => {
+        const n = g.rows.length;
+        const pct = ((n / total) * 100).toFixed(2);
+        const aAge = avg(g.rows, "age");
+        const aTen = avg(g.rows, "tenure");
+        const c51 = g.rows.filter(x => x.age >= 51).length;
+        const p51 = ((c51 / n) * 100).toFixed(1);
+        const c10 = g.rows.filter(x => x.tenure >= 10).length;
+        return `
+          <tr>
+            <td><strong>${g.label}</strong></td>
+            <td class="num">${n}</td>
+            <td class="num">${pct}%</td>
+            <td class="num">${aAge} 歲</td>
+            <td class="num">${aTen} 年</td>
+            <td class="num">${c51} 人（${p51}%）</td>
+            <td class="num">${c10} 人</td>
+          </tr>
+        `;
+      }).join("") + `
+        <tr class="total-row">
+          <td>全體合計</td>
+          <td class="num">${total}</td>
+          <td class="num">100.00%</td>
+          <td class="num">${avgAge} 歲</td>
+          <td class="num">${avgTenure} 年</td>
+          <td class="num">${age51Plus} 人（${((age51Plus / total) * 100).toFixed(2)}%）</td>
+          <td class="num">${tenure10Plus} 人</td>
+        </tr>
+      `;
+
+      const insightsEl = document.getElementById("overviewInsights");
+      const noteEl = document.getElementById("overviewFootnote");
+
+      if (currentScope === "kumira") {
+        insightsEl.className = "callout warn";
+        insightsEl.innerHTML = `
+          <strong>庫米拉核心發現：</strong>陸籍佔比 84.38%（54/64），全體平均年齡 <strong>48.61 歲</strong>、平均年資 <strong>6.71 年</strong>。51 歲以上達 28 人（43.75%）且已有 3 位 60 歲以上人員（66 歲 1 人、62 歲 2 人），短期內屆退與交接急迫度最高。
+        `;
+        noteEl.textContent = "註：明細中「劉O」實際年齡 40 歲，「幾歲參數」標示為 31-40、「馬賽克年齡」標示為 4O；底表建議統一分組邊界規則。";
+      } else if (currentScope === "chittagong") {
+        insightsEl.className = "callout";
+        insightsEl.innerHTML = `
+          <strong>吉大港核心發現：</strong>陸籍佔比 87.93%（51/58），全體平均年齡 <strong>47.31 歲</strong>、平均年資高達 <strong>10.32 年</strong>。10 年以上資深者達 31 人（53.45%），團隊高度穩定且資深，但新血補充極少，中長期接班需提前布局。
+        `;
+        noteEl.textContent = "註：明細中「肖O」、「龍O紅」實際年齡 40 歲，「幾歲參數」標示為 31-40；另有 5 位實際年齡 50 歲者「馬賽克年齡」標示為 5O，底表建議統一邊界規則。";
+      } else {
+        insightsEl.className = "callout";
+        insightsEl.innerHTML = `
+          <strong>雙廠區整體發現：</strong>合計 122 人中陸籍佔 <strong>86.07%</strong>（105 人）、台籍佔 <strong>13.93%</strong>（17 人），全體平均年齡 <strong>47.99 歲</strong>、平均年資 <strong>8.42 年</strong>。庫米拉高齡屆退較急迫（3 位 60+），吉大港超資深比例更高（31 位 10+ 年），兩地皆面臨 30 歲以下新血斷層。
+        `;
+        noteEl.textContent = "註：統計依各筆原始「幾歲參數」與「年資區間」欄位彙整，底表建議進一步統一 40/50 歲邊界判定。";
+      }
+    }
+
+    function heatClass(val) {
+      if (val === 0) return "heat-0";
+      if (val <= 2) return "heat-1";
+      if (val <= 4) return "heat-2";
+      if (val <= 8) return "heat-3";
+      if (val <= 15) return "heat-4";
+      return "heat-5";
+    }
+
+    function renderMatrix() {
+      const data = getScopedData();
+      const scopeLabel = currentScope === "all"
+        ? "全體 122 人"
+        : currentScope === "kumira"
+          ? "庫米拉 64 人"
+          : "吉大港 58 人";
+
+      document.getElementById("matrixTitle").textContent = `二、 「年齡區間 × 年資區間」交叉矩陣（${scopeLabel}）`;
+
+      const colTotals = new Array(TENURE_GROUPS.length).fill(0);
+      let grandTotal = 0;
+
+      const rowsHtml = AGE_GROUPS.map(ag => {
+        let rowSum = 0;
+        const cells = TENURE_GROUPS.map((tg, idx) => {
+          const cnt = data.filter(e => e.ageGroup === ag && e.tenureGroup === tg).length;
+          rowSum += cnt;
+          colTotals[idx] += cnt;
+          return `<td class="center"><span class="matrix-cell ${heatClass(cnt)}" style="display:inline-block;padding:4px 10px;">${cnt}</span></td>`;
+        }).join("");
+        grandTotal += rowSum;
+        return `
+          <tr>
+            <td><strong>${ag}</strong></td>
+            ${cells}
+            <td class="num"><strong>${rowSum}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      const totalRow = `
+        <tr class="total-row">
+          <td>合計</td>
+          ${colTotals.map(c => `<td class="center">${c}</td>`).join("")}
+          <td class="num">${grandTotal}</td>
+        </tr>
+      `;
+
+      document.getElementById("matrixTableBody").innerHTML = rowsHtml + totalRow;
+
+      const oldSenior = data.filter(e => (e.ageGroup === "51-60" || e.ageGroup === "60+") && (e.tenureGroup === "9-10" || e.tenureGroup === "10+")).length;
+      const oldJunior = data.filter(e => (e.ageGroup === "41-50" || e.ageGroup === "51-60" || e.ageGroup === "60+") && e.tenureGroup === "0-2").length;
+      const youngCount = data.filter(e => e.ageGroup === "21-30" || e.ageGroup === "31-40").length;
+
+      document.getElementById("matrixInsights").innerHTML = `
+        <div class="panel">
+          <h3>高齡＋高年資（51-60 與 60+ 且 9年以上）：${oldSenior} 人</h3>
+          <p style="margin:0;font-size:14.5px;color:var(--text-muted);">
+            掌握核心現場與跨國運作經驗的資深骨幹，同時也是未來 5～10 年退休與外派輪調高風險群，需及早建立接班與知識留存機制。
+          </p>
+        </div>
+        <div class="panel">
+          <h3>高齡＋低年資（41+歲 且 0-2年）：${oldJunior} 人｜40歲以下區間僅 ${youngCount} 人</h3>
+          <p style="margin:0;font-size:14.5px;color:var(--text-muted);">
+            新進人員多為中高齡熟齡轉職，而 21-30 與 31-40 歲區間合計僅 ${youngCount} 人，顯示中生代與年輕外派梯隊儲備明顯偏弱。
+          </p>
+        </div>
+      `;
+    }
+
+    function getTagsForPerson(p) {
+      const tags = [];
+      if (p.age >= 60) tags.push({ key: "senior60", label: "60+歲高齡", cls: "badge-red" });
+      else if (p.age >= 55) tags.push({ key: "near55", label: "55-59歲準屆退", cls: "badge-amber" });
+      if (p.tenure >= 14) tags.push({ key: "tenure14", label: "14+年超資深", cls: "badge-slate" });
+      if (p.age <= 30) tags.push({ key: "young30", label: "30歲以下新血", cls: "badge-green" });
+      if (p.age >= 41 && p.tenureGroup === "0-2") tags.push({ key: "newOld41", label: "41+歲新進(0-2年)", cls: "badge-amber" });
+      return tags;
+    }
+
+    function renderFilterPills() {
+      const base = getScopedData().map(p => ({ ...p, tags: getTagsForPerson(p) }));
+      const watchlistAll = base.filter(p => p.tags.length > 0);
+      const counts = {
+        all: watchlistAll.length,
+        senior60: base.filter(p => p.tags.some(t => t.key === "senior60")).length,
+        near55: base.filter(p => p.tags.some(t => t.key === "near55")).length,
+        tenure14: base.filter(p => p.tags.some(t => t.key === "tenure14")).length,
+        young30: base.filter(p => p.tags.some(t => t.key === "young30")).length,
+        newOld41: base.filter(p => p.tags.some(t => t.key === "newOld41")).length
+      };
+
+      const defs = [
+        { key: "all", label: `全部重點名單（${counts.all}人）` },
+        { key: "senior60", label: `60歲以上高齡（${counts.senior60}人）` },
+        { key: "near55", label: `55-59歲準屆退（${counts.near55}人）` },
+        { key: "tenure14", label: `14年以上超資深（${counts.tenure14}人）` },
+        { key: "young30", label: `30歲以下新血（${counts.young30}人）` },
+        { key: "newOld41", label: `41+歲且0-2年新進（${counts.newOld41}人）` }
+      ];
+
+      const container = document.getElementById("rosterFilters");
+      container.innerHTML = defs.map(d => `
+        <button class="pill-btn ${currentFilter === d.key ? "active" : ""}" data-filter="${d.key}">${d.label}</button>
+      `).join("");
+    }
+
+    function renderRoster() {
+      renderFilterPills();
+      const base = getScopedData();
+      const q = currentSearch.trim().toLowerCase();
+
+      const watchlist = base
+        .map(p => ({ ...p, tags: getTagsForPerson(p) }))
+        .filter(p => p.tags.length > 0)
+        .filter(p => {
+          if (currentFilter !== "all" && !p.tags.some(t => t.key === currentFilter)) {
+            return false;
+          }
+          if (!q) return true;
+          const hay = `${p.site} ${p.name} ${p.nat} ${p.age} ${p.tenure} ${p.ageGroup} ${p.tenureGroup} ${p.tags.map(t => t.label).join(" ")}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .sort((a, b) => b.age - a.age || b.tenure - a.tenure);
+
+      const tbody = document.getElementById("rosterTableBody");
+      if (!watchlist.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">查無符合篩選條件的人員。</td></tr>`;
+      } else {
+        tbody.innerHTML = watchlist.map(p => `
+          <tr>
+            <td>${p.site}</td>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.nat}</td>
+            <td class="num">${p.age}</td>
+            <td class="num">${p.tenure.toFixed(2)}</td>
+            <td>${p.ageGroup}</td>
+            <td>${p.tenureGroup}</td>
+            <td>${p.tags.map(t => `<span class="badge ${t.cls}" style="margin-right:4px;">${t.label}</span>`).join("")}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("rosterCountNote").textContent = `目前顯示 ${watchlist.length} 位重點關注人員（依年齡與年資由高至低排序）。`;
+    }
+
+    // Event bindings
+    document.getElementById("scopeTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll("#scopeTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentScope = btn.dataset.scope;
+      renderOverview();
+      renderMatrix();
+      renderRoster();
+    });
+
+    document.getElementById("rosterFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      renderRoster();
+    });
+
+    document.getElementById("rosterSearch").addEventListener("input", (e) => {
+      currentSearch = e.target.value;
+      renderRoster();
+    });
+
+    document.querySelectorAll(".action-item input[type='checkbox']").forEach(cb => {
+      cb.addEventListener("change", () => {
+        const li = cb.closest(".action-item");
+        if (cb.checked) li.classList.add("done");
+        else li.classList.remove("done");
+      });
+    });
+
+    // Initial render
+    renderOverview();
+    renderMatrix();
+    renderRoster();
+  </script>
+</body>
+</html>
